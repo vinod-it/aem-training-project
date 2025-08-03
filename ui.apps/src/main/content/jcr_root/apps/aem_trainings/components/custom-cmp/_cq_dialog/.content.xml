@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root
+        xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+        xmlns:cq="http://www.day.com/jcr/cq/1.0"
+        xmlns:jcr="http://www.jcp.org/jcr/1.0"
+        xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+        jcr:primaryType="nt:unstructured"
+        jcr:title="Image Toggle Component"
+        sling:resourceType="cq/gui/components/authoring/dialog">
+
+    <content
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="granite/ui/components/coral/foundation/container">
+
+        <items jcr:primaryType="nt:unstructured">
+            <fields
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                    name="./settings"
+                    label="Settings">
+
+                <items jcr:primaryType="nt:unstructured">
+
+                    <!-- Checkbox -->
+                    <showImage
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                            name="./showImage"
+                            text="Show Image Field"
+                            value="true"
+                            uncheckedValue="false"
+                    />
+
+                    <!-- Image Upload Field -->
+                    <image
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="granite/ui/components/coral/foundation/form/fileupload"
+                            name="./image"
+                            autoStart="{Boolean}false"
+                            allowUpload="true"
+                            multiple="{Boolean}false"
+                            uploadUrl="${suffix.path}"
+                            fileNameParameter="./imageName"
+                            fileReferenceParameter="./fileReference"
+                            title="Upload Image">
+
+                        <cq:showOn
+                                jcr:primaryType="nt:unstructured"
+                                showhidetargetname="./showImage"
+                                showhidetargetvalue="true"/>
+                    </image>
+
+
+                </items>
+            </fields>
+        </items>
+    </content>
+</jcr:root>
+
